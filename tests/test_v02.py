@@ -42,6 +42,13 @@ def test_iv_curve_needs_two_points(mod):
         iv_curve(mod, 40, points=1)
 
 
+@pytest.mark.parametrize("calculate", [iv_curve, max_power_point])
+@pytest.mark.parametrize("delta_t", [-10, 0])
+def test_curves_reject_nonpositive_delta_t(mod, calculate, delta_t):
+    with pytest.raises(ValueError, match="delta_t must be positive"):
+        calculate(mod, delta_t)
+
+
 # ---------------------------------------------------------------- peltier
 def test_peltier_max_cooling_current_is_peak(mod):
     th, tc = 300.0, 290.0
@@ -123,3 +130,11 @@ def test_cli_runs(capsys):
 
 def test_cli_bad_input(capsys):
     assert main(["--seebeck", "0", "--resistance", "2", "--conductance", "0.5", "--dt", "40"]) == 2
+
+
+def test_cli_rejects_nonpositive_delta_t(capsys):
+    code = main(["--seebeck", "0.05", "--resistance", "2", "--conductance", "0.5", "--dt", "0"])
+    captured = capsys.readouterr()
+    assert code == 2
+    assert "delta_t must be positive" in captured.err
+    assert captured.out == ""
