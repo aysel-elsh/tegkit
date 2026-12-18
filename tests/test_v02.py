@@ -1,3 +1,5 @@
+import json
+
 import pytest
 
 from tegkit import TEGArray, TEGModule, c_to_k
@@ -123,3 +125,32 @@ def test_cli_runs(capsys):
 
 def test_cli_bad_input(capsys):
     assert main(["--seebeck", "0", "--resistance", "2", "--conductance", "0.5", "--dt", "40"]) == 2
+
+
+def test_cli_json(capsys):
+    assert main(["--seebeck", "0.05", "--resistance", "2", "--conductance", "0.5",
+                 "--dt", "40", "--series", "2", "--json"]) == 0
+    assert json.loads(capsys.readouterr().out) == {
+        "series": 2, "parallel": 1, "count": 2,
+        "open_circuit_voltage": 4, "matched_load": 4,
+        "max_power_point": {"current": 0.5, "voltage": 2, "power": 1},
+    }
+
+
+def test_cli_json_curve(capsys):
+    assert main(["--seebeck", "0.05", "--resistance", "2", "--conductance", "0.5",
+                 "--dt", "40", "--series", "2", "--points", "3", "--json"]) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result["iv_curve"] == [
+        {"current": 0, "voltage": 4, "power": 0},
+        result["max_power_point"],
+        {"current": 1, "voltage": 0, "power": 0},
+    ]
+
+
+def test_cli_json_invalid_points(capsys):
+    assert main(["--seebeck", "0.05", "--resistance", "2", "--conductance", "0.5",
+                 "--dt", "40", "--points", "1", "--json"]) == 2
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert "points" in captured.err
