@@ -17,7 +17,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--seebeck", type=float, required=True, help="module Seebeck coefficient, V/K")
     p.add_argument("--resistance", type=float, required=True, help="internal resistance, ohm")
     p.add_argument("--conductance", type=float, required=True, help="thermal conductance, W/K")
-    p.add_argument("--dt", type=float, required=True, help="temperature difference across the module, K")
+    p.add_argument("--dt", type=float, required=True, help="positive temperature difference across the module, K")
     p.add_argument("--series", type=int, default=1, help="modules in series (default 1)")
     p.add_argument("--parallel", type=int, default=1, help="parallel strings (default 1)")
     p.add_argument("--points", type=int, default=0, help="also print an I-V table with this many points")

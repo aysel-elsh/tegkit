@@ -11,7 +11,10 @@ heat. ``tests/test_presets.py`` pins this range.
 
 >>> from tegkit import presets
 >>> m = presets.get("TEC1-12706")
->>> presets.names()
+>>> m.resistance > 0
+True
+>>> "TEC1-12706" in presets.names()
+True
 """
 
 from __future__ import annotations

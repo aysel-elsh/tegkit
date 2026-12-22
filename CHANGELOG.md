@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `iv_curve` and `max_power_point` now raise `ValueError` for zero or negative temperature differences. The CLI reports an input error for these `--dt` values.
 - **Colab demo notebook** (`examples/tegkit_demo.ipynb`): power curve, heat-sink losses, array sizing and efficiency for a real preset module, runnable in the browser. Linked from the README.
 
 ## 0.3.0 (2026-11-22)
