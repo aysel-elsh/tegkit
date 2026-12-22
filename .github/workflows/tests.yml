@@ -18,3 +18,4 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: pip install -e '.[dev]'
       - run: pytest -q
+      - run: pytest -q --doctest-modules src/tegkit
