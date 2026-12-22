@@ -70,6 +70,11 @@ tegkit --seebeck 0.05 --resistance 2 --conductance 0.5 --dt 40 --series 4 --para
 
 prints open-circuit voltage, matched load, max power and an I-V table.
 
+Add `--json` to get one object with `series`, `parallel`, `count`,
+`open_circuit_voltage` (V), `matched_load` (ohm) and `max_power_point`.
+With `--points`, the object also includes an `iv_curve` array.
+Each point contains `current` (A), `voltage` (V) and `power` (W).
+
 ## Model and limits
 
 Constant-property, lumped model (S, R, K don't change with temperature). It's the standard first-pass model from the thermoelectrics literature, good for sizing and teaching and not a replacement for FEM or measured curves. Contributions that add temperature-dependent properties are very welcome.
