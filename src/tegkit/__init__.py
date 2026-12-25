@@ -23,4 +23,4 @@ __all__ = [
     "f_to_k",
     "k_to_f",
 ]
-__version__ = "0.3.0"
+__version__ = "0.4.0"
