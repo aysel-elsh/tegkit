@@ -1,9 +1,24 @@
 # Changelog
 
-## Unreleased
+## Unreleased (planned as 0.4.0)
 
-- `iv_curve` and `max_power_point` now raise `ValueError` for zero or negative temperature differences. The CLI reports an input error for these `--dt` values.
-- **Colab demo notebook** (`examples/tegkit_demo.ipynb`): power curve, heat-sink losses, array sizing and efficiency for a real preset module, runnable in the browser. Linked from the README.
+New:
+
+- **JSON output for the command line:** `tegkit ... --json` prints one JSON object with the open-circuit voltage, matched load, maximum power point and, with `--points`, the I-V curve (mahdi-taghi, #29).
+- **Fahrenheit conversions:** `f_to_k` and `k_to_f` in `tegkit` and `tegkit.units` (mahdi-taghi, #30).
+- **Colab demo notebook** (`examples/tegkit_demo.ipynb`): power curve, heat-sink losses, array sizing and efficiency for a real preset module, runnable in the browser. Linked from the README (#24).
+
+Fixes:
+
+- `iv_curve` and `max_power_point` now raise `ValueError` for zero or negative temperature differences, and the CLI reports an input error for these `--dt` values (Yurii201811, #26).
+- `TEGArray` now rejects series and parallel counts that aren't positive integers, such as `2.5` or `True` (Rainyyyyyyy111, #25).
+
+Testing:
+
+- CI runs on Python 3.11 too, and the classifiers list 3.10 to 3.13 (mahdi-taghi, #27).
+- CI runs the package's doctests, which check the preset example in `tegkit.presets` (mahdi-taghi, #28).
+
+Thanks to everyone who sent a pull request for this release.
 
 ## 0.3.0 (2026-11-22)
 
