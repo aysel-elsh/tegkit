@@ -64,11 +64,20 @@ Every preset is derived from a public datasheet, and the tests check it reproduc
 
 ## Command line
 
+List the built-in modules and calculate with one by name:
+
+```bash
+tegkit --list-presets
+tegkit --preset TG12-4 --dt 100
+```
+
+To supply your own coefficients instead, use all three together:
+
 ```bash
 tegkit --seebeck 0.05 --resistance 2 --conductance 0.5 --dt 40 --series 4 --parallel 2 --points 5
 ```
 
-prints open-circuit voltage, matched load, max power and an I-V table.
+This prints open-circuit voltage, matched load, max power and an I-V table.
 
 Add `--json` to get one object with `series`, `parallel`, `count`,
 `open_circuit_voltage` (V), `matched_load` (ohm) and `max_power_point`.
