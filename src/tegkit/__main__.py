@@ -6,7 +6,7 @@ import argparse
 import json
 import sys
 
-from . import __version__
+from . import __version__, presets
 from .array import TEGArray
 from .curves import iv_curve, max_power_point
 from .module import TEGModule
@@ -14,10 +14,12 @@ from .module import TEGModule
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="tegkit", description="Thermoelectric generator calculator")
-    p.add_argument("--seebeck", type=float, required=True, help="module Seebeck coefficient, V/K")
-    p.add_argument("--resistance", type=float, required=True, help="internal resistance, ohm")
-    p.add_argument("--conductance", type=float, required=True, help="thermal conductance, W/K")
-    p.add_argument("--dt", type=float, required=True, help="positive temperature difference across the module, K")
+    p.add_argument("--list-presets", action="store_true", help="list available modules and exit")
+    p.add_argument("--preset", choices=presets.names(), help="use a built-in module instead of manual coefficients")
+    p.add_argument("--seebeck", type=float, help="module Seebeck coefficient, V/K")
+    p.add_argument("--resistance", type=float, help="internal resistance, ohm")
+    p.add_argument("--conductance", type=float, help="thermal conductance, W/K")
+    p.add_argument("--dt", type=float, help="positive temperature difference across the module, K")
     p.add_argument("--series", type=int, default=1, help="modules in series (default 1)")
     p.add_argument("--parallel", type=int, default=1, help="parallel strings (default 1)")
     p.add_argument("--points", type=int, default=0, help="also print an I-V table with this many points")
@@ -27,9 +29,20 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    args = build_parser().parse_args(argv)
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if args.list_presets:
+        print("\n".join(presets.names()))
+        return 0
+    if args.dt is None:
+        parser.error("--dt is required for calculations")
+    coefficients = (args.seebeck, args.resistance, args.conductance)
+    if args.preset and any(value is not None for value in coefficients):
+        parser.error("cannot combine --preset with manual coefficients")
+    if not args.preset and None in coefficients:
+        parser.error("provide --preset or all of --seebeck, --resistance and --conductance")
     try:
-        module = TEGModule(args.seebeck, args.resistance, args.conductance)
+        module = presets.get(args.preset) if args.preset else TEGModule(*coefficients)
         source = TEGArray(module, args.series, args.parallel)
         mpp = max_power_point(source, args.dt)
         curve = iv_curve(source, args.dt, args.points) if args.points else []

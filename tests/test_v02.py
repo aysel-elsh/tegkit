@@ -3,10 +3,31 @@ import json
 import pytest
 
 from tegkit import TEGArray, TEGModule, c_to_k
-from tegkit import peltier
+from tegkit import peltier, presets
 from tegkit.__main__ import main
 from tegkit.curves import as_module, iv_curve, max_power_point
 from tegkit.sizing import modules_for_power, required_cold_side_resistance, suggest_array
+
+
+def test_cli_presets(capsys):
+    assert main(["--list-presets"]) == 0
+    assert capsys.readouterr().out.splitlines() == presets.names()
+    assert main(["--preset", "TG12-4", "--dt", "100", "--json"]) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result["open_circuit_voltage"] == presets.get("TG12-4").open_circuit_voltage(100)
+
+
+@pytest.mark.parametrize("argv, message", [
+    (["--preset", "unknown", "--dt", "100"], "unknown"),
+    (["--preset", "TG12-4"], "--dt"),
+    (["--preset", "TG12-4", "--dt", "100", "--seebeck", "0.05"], "cannot combine"),
+    (["--seebeck", "0.05", "--dt", "100"], "--resistance"),
+])
+def test_cli_invalid_module_inputs(argv, message, capsys):
+    with pytest.raises(SystemExit) as exc:
+        main(argv)
+    assert exc.value.code == 2
+    assert message in capsys.readouterr().err
 
 
 @pytest.fixture
