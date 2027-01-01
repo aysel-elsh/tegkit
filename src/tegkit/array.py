@@ -41,6 +41,18 @@ class TEGArray:
     def open_circuit_voltage(self, delta_t: float) -> float:
         return self.as_module().open_circuit_voltage(delta_t)
 
+    def current(self, delta_t: float, load_resistance: float) -> float:
+        return self.as_module().current(delta_t, load_resistance)
+
+    def load_voltage(self, delta_t: float, load_resistance: float) -> float:
+        return self.as_module().load_voltage(delta_t, load_resistance)
+
+    def heat_in(self, t_hot: float, t_cold: float, load_resistance: float) -> float:
+        return self.as_module().heat_in(t_hot, t_cold, load_resistance)
+
+    def efficiency(self, t_hot: float, t_cold: float, load_resistance: float) -> float:
+        return self.as_module().efficiency(t_hot, t_cold, load_resistance)
+
     def power(self, delta_t: float, load_resistance: float) -> float:
         return self.as_module().power(delta_t, load_resistance)
 

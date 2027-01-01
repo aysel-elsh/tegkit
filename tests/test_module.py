@@ -73,6 +73,16 @@ def test_module_delta_t_divider(mod):
     assert mod.module_delta_t(80) == pytest.approx(80)
 
 
+@pytest.mark.parametrize("load", [0.0, 5.0])
+def test_array_operating_values_match_equivalent_module(mod, load):
+    arr = TEGArray(mod, series=3, parallel=2)
+    equivalent = arr.as_module()
+    assert arr.current(40, load) == equivalent.current(40, load)
+    assert arr.load_voltage(40, load) == equivalent.load_voltage(40, load)
+    assert arr.heat_in(340, 300, load) == equivalent.heat_in(340, 300, load)
+    assert arr.efficiency(340, 300, load) == equivalent.efficiency(340, 300, load)
+
+
 def test_array_scaling(mod):
     arr = TEGArray(mod, series=4, parallel=2)
     dt = 40
