@@ -4,6 +4,8 @@
 
 - **Presets on the command line:** `tegkit --list-presets` lists the built-in modules, and `tegkit --preset TG12-4 --dt 100` calculates with one. `--seebeck`, `--resistance` and `--conductance` are only needed without a preset (leofratu, #31).
 - `TEGArray` has `current`, `load_voltage`, `heat_in` and `efficiency`, matching `TEGModule` (leofratu, #32).
+- **Fahrenheit differences:** `delta_f_to_k` converts a temperature difference, where `f_to_k` would be wrong (PolishLithuanianCommonwealth, #44).
+- Every `TEGArray` method now has a docstring with its units (ohhyeongeun, #43).
 
 ## 0.4.0 (2026-12-25)
 
