@@ -1,11 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.5.0 (2027-01-02)
 
 - **Presets on the command line:** `tegkit --list-presets` lists the built-in modules, and `tegkit --preset TG12-4 --dt 100` calculates with one. `--seebeck`, `--resistance` and `--conductance` are only needed without a preset (leofratu, #31).
 - `TEGArray` has `current`, `load_voltage`, `heat_in` and `efficiency`, matching `TEGModule` (leofratu, #32).
 - **Fahrenheit differences:** `delta_f_to_k` converts a temperature difference, where `f_to_k` would be wrong (PolishLithuanianCommonwealth, #44).
 - Every `TEGArray` method now has a docstring with its units (ohhyeongeun, #43).
+- Tests check that the Peltier functions reject a hot side that isn't hotter than the cold side (afnan-42, #57).
+
+Thanks to everyone who sent a pull request for this release.
 
 ## 0.4.0 (2026-12-25)
 
