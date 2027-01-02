@@ -16,7 +16,7 @@ def modules_for_power(m: TEGModule, delta_t: float, target_power: float) -> int:
     if target_power <= 0:
         raise ValueError("target_power must be positive")
     p = m.max_power(delta_t)
-    if p <= 0:
+    if delta_t <= 0 or p <= 0:
         raise ValueError("module produces no power at this delta_t")
     return max(1, math.ceil(target_power / p - 1e-12))
 
