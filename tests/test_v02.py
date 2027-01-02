@@ -114,9 +114,11 @@ def test_peltier_energy_balance(mod):
     assert qh == pytest.approx(qc + p)
 
 
-def test_peltier_rejects_inverted_temps(mod):
+@pytest.mark.parametrize("calculate", [peltier.optimal_cop_current, peltier.max_cop])
+@pytest.mark.parametrize("t_hot, t_cold", [(300, 300), (290, 300)])
+def test_peltier_rejects_inverted_temps(mod, calculate, t_hot, t_cold):
     with pytest.raises(ValueError):
-        peltier.max_cop(mod, 290, 300)
+        calculate(mod, t_hot, t_cold)
 
 
 # ---------------------------------------------------------------- sizing
