@@ -110,3 +110,11 @@ def test_bad_array():
 def test_units_roundtrip():
     assert k_to_c(c_to_k(37.5)) == pytest.approx(37.5)
     assert math.isclose(c_to_k(0), 273.15)
+
+
+@pytest.mark.parametrize("field", ["seebeck", "resistance", "thermal_conductance"])
+def test_module_rejects_infinite_properties(field):
+    properties = {"seebeck": 0.05, "resistance": 2.0, "thermal_conductance": 0.5}
+    properties[field] = math.inf
+    with pytest.raises(ValueError, match=field):
+        TEGModule(**properties)
