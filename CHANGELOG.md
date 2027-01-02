@@ -6,6 +6,7 @@
 - `TEGArray` has `current`, `load_voltage`, `heat_in` and `efficiency`, matching `TEGModule` (leofratu, #32).
 - **Fahrenheit differences:** `delta_f_to_k` converts a temperature difference, where `f_to_k` would be wrong (PolishLithuanianCommonwealth, #44).
 - Every `TEGArray` method now has a docstring with its units (ohhyeongeun, #43).
+- Fixed: `modules_for_power` raises `ValueError` for a negative temperature difference, as it already did for zero (lucky01tiwari, #70).
 - Tests check that the Peltier functions reject a hot side that isn't hotter than the cold side (afnan-42, #57).
 
 Thanks to everyone who sent a pull request for this release.

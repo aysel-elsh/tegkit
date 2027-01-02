@@ -128,6 +128,12 @@ def test_modules_for_power(mod):
     assert modules_for_power(mod, 40, 2.5 * p1) == 3
 
 
+@pytest.mark.parametrize("delta_t", [0, -40])
+def test_modules_for_power_rejects_nonpositive_delta_t(mod, delta_t):
+    with pytest.raises(ValueError):
+        modules_for_power(mod, delta_t, 5.0)
+
+
 def test_suggest_array_meets_targets(mod):
     arr = suggest_array(mod, 40, target_power=5.0, target_voltage=5.0)
     assert arr.open_circuit_voltage(40) / 2 >= 5.0
