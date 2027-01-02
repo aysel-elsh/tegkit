@@ -14,8 +14,13 @@ def k_to_c(kelvin: float) -> float:
 
 
 def f_to_k(fahrenheit: float) -> float:
-    """Degrees Fahrenheit to kelvin."""
+    """Degrees Fahrenheit to kelvin. For a temperature difference, use delta_f_to_k()."""
     return c_to_k((fahrenheit - 32) / 1.8)
+
+
+def delta_f_to_k(delta_fahrenheit: float) -> float:
+    """Temperature difference in degrees Fahrenheit to kelvin (or degrees Celsius)."""
+    return delta_fahrenheit / 1.8
 
 
 def k_to_f(kelvin: float) -> float:
